@@ -1,0 +1,44 @@
+//ejercicio1
+@if (usuarioLogueado) {
+  <p>¡Bienvenido!</p>
+<button (click)="logout()">Cerrar Sesion</button>
+} @else {
+  <p>Iniciar Sesion</p>
+<button (click)="login()">Iniciar sesión</button>
+}
+
+<hr>
+//ejercicio2
+<button (click)="VaciarLista()"> Vaciar Lista </button>
+@for (prod of producto; track prod.id; let i=$index){
+  <p> {{i+1}}. {{prod.nombre}} : ${{prod.precio}}</p>
+} @empty {
+  <p>no hay productos disponibles.</p>
+}
+
+<input [(ngModel)]="busqueda"placeholder="Buscar...">
+<p>{{ productosFiltradas.length }}  resultados</p>
+
+<hr>
+
+//desafio
+<select [(ngModel)]="categoria">
+  <option value="electronica">Electronica</option>
+  <option value="ropa">Ropa</option>
+  <option value="comida">Comida</option>
+  <option value="otro">Otro</option>
+</select>
+@switch (categoria) {
+  @case('electronica'){
+    <p>Categoria: Electronica</p>
+  }
+  @case('ropa'){
+    <p>Categoria: Ropa</p>
+  }
+  @case('comida'){
+    <p>Categoria: Comida</p>
+  }
+  @default{
+    <p>Categoria: General </p>
+  }
+}
